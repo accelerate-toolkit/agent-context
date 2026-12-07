@@ -72,7 +72,13 @@ organization workflows.
    Commit the manifest pin and ignore the generated `apm.lock.yaml`.
    No marketplace registration or manual manifest editing is required.
 
-4. Reload the Codex agent or start a new Codex session in the workspace. Codex
+4. Put repository-owned instructions in a [workspace-local APM package](packages/org-meta-bundle/.apm/skills/use-apm/SKILL.md#workspace-local-packages),
+   declared under the root manifest's regular `dependencies.apm`. Follow the
+   linked example and migration steps; consumer instructions belong in the local
+   package's `.apm/`, not the workspace root's. Preview installation, then run
+   `make apm-install` using the setup targets described there.
+
+5. Reload the Codex agent or start a new Codex session in the workspace. Codex
    reads the installed skills and generated `AGENTS.md` instructions when the
    session starts.
 

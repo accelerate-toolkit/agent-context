@@ -54,11 +54,16 @@ configuration-repository exception above still applies. Start by inspecting the
 existing Makefile, agent instructions, APM manifests/lock, dependency configuration,
 workflows, hooks and GitHub settings; preserve working integrations.
 
-1. Add repository-specific `.apm/instructions/` and an `apm.yml` targeting the
-   supported agent, with the published organization package pinned to a real
-   release. Do not invent a tag or use a sibling-checkout path for shared skills.
-   Preview installation, then run `make apm-install`. Commit the manifest
-   and compiled instructions; ignore `apm.lock.yaml`, downloaded packages, tool
+1. Put repository-owned instructions in a workspace-local APM package, for example
+   `local-apm-packages/project-workflows/.apm/instructions/workspace.instructions.md`,
+   with its own `apm.yml`. Declare `path: ./local-apm-packages/project-workflows`
+   under the root manifest's regular `dependencies.apm`. Target the supported agent
+   and pin the published organization package to a real release. Do not author
+   consumer instructions in root `.apm/`; follow `use-apm` for naming, migration
+   and the package-producer exception. Do not invent a tag or use a sibling-checkout
+   path for shared skills.
+   Preview installation, then run `make apm-install`. Commit the local package,
+   root manifest and compiled instructions; ignore `apm.lock.yaml`, downloaded packages, tool
    caches and generated deployments. Do not introduce ontologies unless requested.
 2. Expose setup/install, deliberate update, compilation and relevant local checks
    through documented Make targets. Where `use-cached-docs` is installed, both
