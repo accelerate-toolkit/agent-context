@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["PyYAML==6.0.4", "certifi>=2025.0.0", "pypdf==7.2.0"]
+# dependencies = ["PyYAML==6.0.4", "certifi>=2025.0.0", "pypdf==7.3.1"]
 # ///
 """Run bundled-script tests with their declared runtime dependencies."""
 from pathlib import Path
