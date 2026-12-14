@@ -38,7 +38,7 @@ jobs:
         run: |
           make test
           make release-check
-          uv tool install apm-cli==0.40.0
+          uv tool install apm-cli==0.40.2
           apm install --target codex --dry-run
           make apm-install
       - name: Commit and push synchronized metadata
