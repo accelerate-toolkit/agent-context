@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := help
 export PYTHONDONTWRITEBYTECODE := 1
-APM_VERSION ?= 0.40.0
-RENOVATE_IMAGE := ghcr.io/renovatebot/renovate:45.25.3
+APM_VERSION ?= 0.40.2
+RENOVATE_IMAGE := ghcr.io/renovatebot/renovate:45.32.5
 APM ?= uv tool run --from apm-cli==$(APM_VERSION) apm
 
 .PHONY: help apm-install apm-update apm-compile test release-test release-plan release-check
