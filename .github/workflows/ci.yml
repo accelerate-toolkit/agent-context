@@ -17,6 +17,6 @@ jobs:
       - run: make renovate-check
       - name: Validate APM installation
         run: |
-          uv tool install apm-cli==0.40.2
+          uv tool install apm-cli==1.0.0
           apm install --target codex --dry-run
           make apm-install
